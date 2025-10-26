@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐓𝐄𝐀𝐌 𝐃𝐀𝐑𝐊-𝐃𝐄𝐕𝐈𝐋⁷⁹𝐆𝐖</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <style>
+        /* Base Theme (Green - Default) */
+        :root {
+            --primary-color: #00ff00; /* Neon Green */
+            --background-color: #000000;
+            --input-bg-color: #1a1a1a;
+            --border-color: #008000;
+        }
+
+        /* Red Theme */
+        body.theme-red {
+            --primary-color: #ff0000; /* Neon Red */
+            --border-color: #800000;
+        }
+        body.theme-red select,
+        body.theme-red input[type="text"] {
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ff0000%22%20d%3D%22M287%2C114.7L154.5%2C247.3c-2.3%2C2.3-5.7%2C2.3-8%2C0L5.4%2C114.7c-2.3-2.3-2.3-5.7%2C0-8l8-8c2.3-2.3%2C5.7-2.3%2C8%2C0l133.3%2C133.3c2.3%2C2.3%2C5.7%2C2.3%2C8%2C0l133.3-133.3c2.3-2.3%2C5.7-2.3%2C8%2C0l8%2C8C289.3%2C109%2C289.3%2C112.4%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+        }
+
+        /* Blue Theme */
+        body.theme-blue {
+            --primary-color: #00aaff; /* Neon Blue */
+            --border-color: #005580;
+        }
+        body.theme-blue select,
+        body.theme-blue input[type="text"] {
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300aaff%22%20d%3D%22M287%2C114.7L154.5%2C247.3c-2.3%2C2.3-5.7%2C2.3-8%2C0L5.4%2C114.7c-2.3-2.3-2.3-5.7%2C0-8l8-8c2.3-2.3%2C5.7-2.3%2C8%2C0l133.3%2C133.3c2.3%2C2.3%2C5.7%2C2.3%2C8%2C0l133.3-133.3c2.3-2.3%2C5.7-2.3%2C8%2C0l8%2C8C289.3%2C109%2C289.3%2C112.4%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+        }
+
+        /* Yellow Theme */
+        body.theme-yellow {
+            --primary-color: #ffff00; /* Neon Yellow */
+            --border-color: #808000;
+        }
+        body.theme-yellow select,
+        body.theme-yellow input[type="text"] {
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffff00%22%20d%3D%22M287%2C114.7L154.5%2C247.3c-2.3%2C2.3-5.7%2C2.3-8%2C0L5.4%2C114.7c-2.3-2.3-2.3-5.7%2C0-8l8-8c2.3-2.3%2C5.7-2.3%2C8%2C0l133.3%2C133.3c2.3%2C2.3%2C5.7%2C2.3%2C8%2C0l133.3-133.3c2.3-2.3%2C5.7-2.3%2C8%2C0l8%2C8C289.3%2C109%2C289.3%2C112.4%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+        }
+
+        /* Pink Theme */
+        body.theme-pink {
+            --primary-color: #ff00ff; /* Neon Pink */
+            --border-color: #800080;
+        }
+        body.theme-pink select,
+        body.theme-pink input[type="text"] {
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ff00ff%22%20d%3D%22M287%2C114.7L154.5%2C247.3c-2.3%2C2.3-5.7%2C2.3-8%2C0L5.4%2C114.7c-2.3-2.3-2.3-5.7%2C0-8l8-8c2.3-2.3%2C5.7-2.3%2C8%2C0l133.3%2C133.3c2.3%2C2.3%2C5.7%2C2.3%2C8%2C0l133.3-133.3c2.3-2.3%2C5.7-2.3%2C8%2C0l8%2C8C289.3%2C109%2C289.3%2C112.4%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+        }
+
+        /* Orange Theme */
+        body.theme-orange {
+            --primary-color: #ffaa00; /* Neon Orange */
+            --border-color: #805500;
+        }
+        body.theme-orange select,
+        body.theme-orange input[type="text"] {
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffaa00%22%20d%3D%22M287%2C114.7L154.5%2C247.3c-2.3%2C2.3-5.7%2C2.3-8%2C0L5.4%2C114.7c-2.3-2.3-2.3-5.7%2C0-8l8-8c2.3-2.3%2C5.7-2.3%2C8%2C0l133.3%2C133.3c2.3%2C2.3%2C5.7%2C2.3%2C8%2C0l133.3-133.3c2.3-2.3%2C5.7-2.3%2C8%2C0l8%2C8C289.3%2C109%2C289.3%2C112.4%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+        }
+
+
+        body {
+            font-family: 'VT323', monospace;
+            background-color: var(--background-color);
+            color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-shadow: 0 0 5px var(--primary-color);
+            transition: background-color 0.3s, color 0.3s, text-shadow 0.3s;
+        }
+
+        .container {
+            background-color: var(--background-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color), inset 0 0 10px var(--primary-color);
+            padding: 30px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-size: 2em;
+            letter-spacing: 3px;
+            transition: color 0.3s;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--input-bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--primary-color);
+            font-family: 'VT323', monospace;
+            font-size: 1.1em;
+            border-radius: 4px;
+            box-sizing: border-box;
+            appearance: none; /* Remove default select arrow */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            /* Default green arrow */
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300ff00%22%20d%3D%22M287%2C114.7L154.5%2C247.3c-2.3%2C2.3-5.7%2C2.3-8%2C0L5.4%2C114.7c-2.3-2.3-2.3-5.7%2C0-8l8-8c2.3-2.3%2C5.7-2.3%2C8%2C0l133.3%2C133.3c2.3%2C2.3%2C5.7%2C2.3%2C8%2C0l133.3-133.3c2.3-2.3%2C5.7-2.3%2C8%2C0l8%2C8C289.3%2C109%2C289.3%2C112.4%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px;
+            box-shadow: 0 0 5px var(--primary-color);
+            transition: border-color 0.3s, box-shadow 0.3s, color 0.3s, background-image 0.3s;
+        }
+
+        select:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px var(--primary-color);
+        }
+
+        option {
+            background-color: var(--background-color);
+            color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            border: none;
+            padding: 15px 25px;
+            font-family: 'VT323', monospace;
+            font-size: 1.3em;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 0 10px var(--primary-color);
+            transition: background-color 0.3s, box-shadow 0.3s, color 0.3s;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background-color: color-mix(in srgb, var(--primary-color) 80%, black); /* Slightly darker on hover */
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .footer-text {
+            margin-top: 40px;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: var(--primary-color);
+            opacity: 0.8;
+            transition: color 0.3s;
+        }
+
+        .footer-text span {
+            display: block;
+            margin-top: 5px;
+        }
+
+        .whatsapp-button {
+            background-color: var(--input-bg-color);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 15px 20px; /* Adjusted padding */
+            font-family: 'VT323', monospace;
+            font-size: 1.3em;
+            border-radius: 4px;
+            cursor: pointer;
+            width: calc(100% - 4px); /* Account for border to fit perfectly */
+            max-width: 100%; /* Ensure it doesn't exceed container width */
+            margin-top: 20px;
+            box-shadow: 0 0 10px var(--primary-color);
+            transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s, color 0.3s;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+            box-sizing: border-box; /* Crucial for width calculation with padding/border */
+        }
+
+        .whatsapp-button:hover {
+            background-color: color-mix(in srgb, var(--primary-color) 20%, black);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* Theme Selector Styling */
+        .theme-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        .theme-selector label {
+            display: inline-block;
+            margin-right: 10px;
+            color: var(--primary-color);
+            font-size: 1em;
+            transition: color 0.3s;
+        }
+        .theme-selector select {
+            width: auto;
+            min-width: 150px;
+            padding: 8px;
+            font-size: 1em;
+            background-position: right 8px center;
+            background-size: 10px;
+        }
+    </style>
+</head>
+<body class="theme-green">
+    <div class="theme-selector">
+        <label for="theme-select">SELECT THEME:</label>
+        <select id="theme-select">
+            <option value="green">GREEN (DEFAULT)</option>
+            <option value="red">RED</option>
+            <option value="blue">BLUE</option>
+            <option value="yellow">YELLOW</option>
+            <option value="pink">PINK</option>
+            <option value="orange">ORANGE</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <h1>𝐓𝐄𝐀𝐌 𝐃𝐀𝐑𝐊-𝐃𝐄𝐕𝐈𝐋⁷⁹𝐆𝐖</h1>
+        <h2>WHATSAPP UNBAN TOOL</h2>
+        
+        <div class="form-group">
+            <label for="unban-option">SELECT UNBAN OPTION:</label>
+            <select id="unban-option">
+                <option value="permanent">PERMANENT UNBANNED</option>
+                <option value="temporary">TEMPORARY UNBANNED</option>
+                <option value="recovery">ACCOUNT RECOVERY</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="phone-number">ENTER YOUR NUMBER</label>
+            <input type="text" id="phone-number" placeholder="e.g. +923344956568">
+        </div>
+
+        <div class="form-group">
+            <label for="unban-prompt">SELECT PROMPT:</label>
+            <select id="unban-prompt">
+                <option>PROMPT 1: STANDARD REQUEST</option>
+                <option>PROMPT 2: URGENT APPEAL</option>
+                <option>PROMPT 3: TECHNICAL ISSUE</option>
+                <option>PROMPT 4: MISUNDERSTANDING</option>
+                <option>PROMPT 5: PRIVACY VIOLATION</option>
+                <option>PROMPT 6: FINAL CHANCE REQUEST</option>
+            </select>
+        </div>
+
+        <button type="submit" id="send-request">SEND UNBAN REQUEST</button>
+
+        <p class="footer-text">
+            POWERED BY: DARK-HACKERxDEVIL⁷⁹ | © 2025 | ALL SYSTEMS OPERATIONAL
+        </p>
+
+        <!-- Updated WhatsApp CHANNEL link here -->
+        <a href="https://whatsapp.com/channel/0029VbBbIsmIiRow1nYGDm1X" target="_blank" class="whatsapp-button">JOIN OUR WHATSAPP CHANNEL</a>
+    </div>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB-FZmr6QwN1OcjQLIwUBIVWaXyxX6IrWY",
+            authDomain: "telegramapp-7aba7.firebaseapp.com",
+            databaseURL: "https://telegramapp-7aba7-default-rtdb.firebaseio.com",
+            projectId: "telegramapp-7aba7",
+            storageBucket: "telegramapp-7aba7.firebasestorage.app",
+            messagingSenderId: "305916891883",
+            appId: "1:305916891883:web:7bfbf6dda293b7b30264ae"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Theme switching logic
+        document.getElementById('theme-select').addEventListener('change', function() {
+            document.body.className = ''; // Remove existing theme classes
+            document.body.classList.add('theme-' + this.value);
+            localStorage.setItem('selectedTheme', this.value); // Save theme to local storage
+        });
+
+        // Load saved theme on startup
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('selectedTheme') || 'green'; // Default to green
+            document.body.classList.add('theme-' + savedTheme);
+            document.getElementById('theme-select').value = savedTheme;
+        });
+
+
+        // Email sending and Firebase data storage logic
+        document.getElementById('send-request').addEventListener('click', async function() {
+            const unbanOption = document.getElementById('unban-option').value;
+            const phoneNumber = document.getElementById('phone-number').value.trim();
+            const unbanPrompt = document.getElementById('unban-prompt').value; // Get selected prompt
+            const formattedPhoneNumber = phoneNumber.startsWith('+') ? phoneNumber : '+' + phoneNumber;
+
+            if (phoneNumber === "") {
+                alert("Please enter your phone number.");
+                return;
+            }
+
+            // Save data to Firebase
+            try {
+                await database.ref('unbanRequests').push({
+                    phoneNumber: formattedPhoneNumber,
+                    unbanOption: unbanOption,
+                    selectedPrompt: unbanPrompt,
+                    timestamp: new Date().toISOString()
+                });
+                console.log("Request successfully saved to Firebase.");
+            } catch (error) {
+                console.error("Error saving request to Firebase:", error);
+                alert("Failed to save request. Please try again.");
+                return; // Stop if Firebase save fails
+            }
+
+            // Fetch email templates from Firebase
+            let emailConfig;
+            try {
+                const snapshot = await database.ref('emailConfig').once('value');
+                emailConfig = snapshot.val();
+                if (!emailConfig) {
+                    throw new Error("Email configuration not found in Firebase.");
+                }
+            } catch (error) {
+                console.error("Error fetching email config from Firebase:", error);
+                alert("Failed to load email templates. Please inform the admin.");
+                return;
+            }
+
+            let subject = "";
+            let body = "";
+            let recipients = [];
+
+            // The custom message for the email body
+            const whatsappNumberMessage = `WhatsApp number: ${formattedPhoneNumber}`;
+
+            if (unbanOption === "permanent") {
+                subject = emailConfig.permanent.subject || "Request to unban my WhatsApp";
+                body = (emailConfig.permanent.body || ""); // Removed direct {phoneNumber} replacement here
+                recipients = emailConfig.permanent.recipients || [];
+            } else if (unbanOption === "temporary") {
+                subject = emailConfig.temporary.subject || "Request to unblock my WhatsApp account (Temporary Ban)";
+                body = (emailConfig.temporary.body || ""); // Removed direct {phoneNumber} replacement here
+                recipients = emailConfig.temporary.recipients || [];
+            } else { // Default or Account Recovery
+                subject = emailConfig.recovery.subject || "WhatsApp Account Recovery Request";
+                body = (emailConfig.recovery.body || ""); // Removed direct {phoneNumber} replacement here
+                recipients = emailConfig.recovery.recipients || ["support@whatsapp.com"];
+            }
+
+            // Now, append the "WhatsApp number: [user's number]" at the end of the fetched body.
+            // You might want to add a newline for better formatting.
+            body = `${body}\n\n${whatsappNumberMessage}`;
+
+
+            if (recipients.length === 0) {
+                alert("No email recipients configured for this option. Please inform the admin.");
+                return;
+            }
+
+            const encodedSubject = encodeURIComponent(subject);
+            const encodedBody = encodeURIComponent(body);
+            const mailtoLink = `mailto:${recipients.join(',')}?subject=${encodedSubject}&body=${encodedBody}`;
+
+            // Create a temporary anchor tag and click it to reliably open the mail client
+            const tempLink = document.createElement('a');
+            tempLink.href = mailtoLink;
+            tempLink.style.display = 'none'; // Hide it
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            document.body.removeChild(tempLink); // Clean up
+
+            // Provide instructions after a short delay to allow the mail client to attempt opening
+            setTimeout(() => {
+                alert("Your phone's default email app should now be open with the request pre-filled. Please review the email and tap 'Send'. If it doesn't open automatically, please check your phone's default app settings for email.");
+            }, 500); // 500ms delay
+        });
+
+        // Phone number input filtering
+        document.getElementById('phone-number').addEventListener('input', function(event) {
+            let input = event.target.value;
+            if (input.startsWith('+')) {
+                input = '+' + input.slice(1).replace(/[^0-9]/g, '');
+            } else {
+                input = input.replace(/[^0-9]/g, '');
+            }
+            event.target.value = input;
+        });
+    </script>
+</body>
+</html>
